@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - MOD 3 ENTRENAMIENTO FUNCIONAL FUERZA MOVILIDAD Y ESTABILIDAD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo: 3 ENTRENAMIENTO FUNCIONAL FUERZA MOVILIDAD Y ESTABILIDAD</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">concepto de movimiento funcional, patrones de movimiento básicos y combinados, enfoque articulación por articulación, fuerzas fisiológicas y estrés articular, movilidad articular activa y reflexología motriz.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">mitos sobre inestabilidad desmedida, dogmatismos en el modelo Joint-by-Joint, errores de cizalla en columna, compensaciones por falta de movilidad y fallas en la progresividad.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">caso de deportista con molestia en hombro, adaptación para principiante en peso muerto, selección de ejercicios de core para usuario con antecedente lumbar, circuito funcional para alumno con tiempo reducido.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">llenado de la planilla de evaluación de patrones, ejecución de la bisagra de cadera, armada de circuito por estaciones, técnica del Pallof press y armado del legajo de entrenamiento.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: validaciones de texto simplificadas ===
+// ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: "Fundamentos motrices",
+                    title: "Concepto de patrones de movimiento",
+                    instruction: "Define los patrones de movimiento como la organización coordinada de acciones musculares y articulares.",
+                    tutor: "Considera que los grupos musculares interactúan para resolver una tarea física específica de forma eficiente.",
+                    explanation: "Los <strong>patrones</strong> representan la <strong>organización</strong> neuromuscular para ejecutar una tarea <strong>coordinada</strong>.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["patron", "organi", "coordi", "repres", "neurom", "ejecut", "tarea", "define", "movimi", "accion"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: "Complejidad biomecánica",
+                    title: "Patrones de movimiento combinados",
+                    instruction: "Clasifica la integración de múltiples patrones simples en gestos complejos como el Push press o la Cargada.",
+                    tutor: "Analiza cómo la extensión de piernas se acopla al empuje vertical en una sola acción continuada.",
+                    explanation: "Emplear patrones <strong>combinados</strong> exige la <strong>integración</strong> de cadenas para completar <strong>gestos</strong> complejos.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["combin", "integr", "gestos", "emplea", "patron", "exige", "cadena", "comple", "clasif", "multip"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Continuo articular",
+                    title: "Modelo Joint-by-Joint",
+                    instruction: "Selecciona los tres pares articulación-función correctos según el modelo de Gray Cook y Michael Boyle.",
+                    items: [
+                        { text: "Glenohumeral con requerimiento primario de movilidad", correct: true },
+                        { text: "Columna lumbar con necesidad primaria de estabilidad", correct: true },
+                        { text: "Cadera con requerimiento primario de movilidad", correct: true },
+                        { text: "Rodilla con necesidad primaria de movilidad ilimitada", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa la movilidad glenohumeral, la estabilidad lumbar y la movilidad de la cadera.",
+                    explanation: "Alternar <strong>movilidad</strong> y <strong>estabilidad</strong> en el <strong>continuo</strong> articular optimiza la función del movimiento."
+                },
+                {
+                    type: 'text',
+                    badge: "Biomecánica articular",
+                    title: "Fuerzas de compresión, tracción y cizalla",
+                    instruction: "Detalla los tres tipos de estrés físico a los que se someten las estructuras articulares durante el ejercicio.",
+                    tutor: "Compara las fuerzas axiales que aproximan superficies, las divergentes que las separan y las transversales.",
+                    explanation: "Equilibrar <strong>compresión</strong>, graduar la <strong>tracción</strong> y minimizar la <strong>cizalla</strong> protege la articulación.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["compre", "tracci", "cizall", "equili", "gradua", "minimi", "proteg", "articu", "detall", "tres"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Neurofisiología muscular",
+                    title: "Reflejos de protección en el entrenamiento",
+                    instruction: "Completar la frase<br><br>El reflejo miotático se desencadena en el huso neuromuscular ante un estiramiento ______, mientras que la inhibición autógena del órgano tendinoso de Golgi responde a la _______ extrema relajando el _______.",
+                    blanks: ["rápido", "tensión", "músculo"],
+                    tutor: "Recuerda los mecanismos reflejos defensivos de husos y órganos tendinosos de Golgi.",
+                    explanation: "Un estiramiento <strong>rápido</strong> activa el huso y la <strong>tensión</strong> alta relaja el <strong>músculo</strong>."
+                },
+                {
+                    type: 'text',
+                    badge: "Control del movimiento",
+                    title: "Análisis y observación del patrón",
+                    instruction: "Expone los criterios de observación para evaluar la fluidez, el rango articular y el control motor del usuario.",
+                    tutor: "Explica cómo el entrenador analiza la trayectoria, la velocidad y la estabilidad sin carga externa inicial.",
+                    explanation: "La <strong>observación</strong> constante evalúa el <strong>control</strong> motor en todo el <strong>rango</strong> de movimiento.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["observ", "contro", "rango", "consta", "evalua", "motor", "movimi", "expone", "criter", "fluide"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Componentes de fuerza",
+                    title: "Adaptaciones neuromuscular funcionales",
+                    instruction: "Identifica las tres manifestaciones de la fuerza aplicadas a las exigencias cotidianas y deportivas.",
+                    items: [
+                        { text: "Fuerza de aceleración y producción de tensión en tiempos breves", correct: true },
+                        { text: "Capacidad de absorción y desaceleración de fuerzas externas", correct: true },
+                        { text: "Estabilización isométrica del tronco frente a momentos rotacionales", correct: true },
+                        { text: "Aumento exclusivo de volumen muscular sin coordinación motriz", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa la aceleración, la desaceleración de cargas y la estabilización del tronco.",
+                    explanation: "Integrar <strong>aceleración</strong>, <strong>desaceleración</strong> y <strong>estabilización</strong> desarrolla la fuerza funcional."
+                },
+                {
+                    type: 'text',
+                    badge: "Capacidades acopladas",
+                    title: "Relación entre movilidad y estabilidad",
+                    instruction: "Describe la interacción entre la amplitud articular disponible y la capacidad de controlarla activamente.",
+                    tutor: "Observa que la flexibilidad pasiva carece de utilidad funcional si no se posee la fuerza para controlarla.",
+                    explanation: "Integrar <strong>movilidad</strong> y <strong>estabilidad</strong> mediante una adecuada <strong>interacción</strong> previene compensaciones.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["movili", "estabi", "intera", "integr", "median", "adecua", "previe", "compen", "descri", "amplit"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Evaluación del patrón",
+                    title: "Respuesta y tolerancia ante la carga",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Incorporar resistencia modifica las exigencias coordinativas de un patrón de movimiento básico", color: "green" },
+                        { text: "Si una persona domina la bisagra sin peso, realizará perfectamente el peso muerto pesado de inmediato", color: "red" },
+                        { text: "La progresión debe contemplar la incorporación paulatina de carga sin deformar la técnica", color: "green" },
+                        { text: "Cualquier asimetría en la amplitud articular indica obligatoriamente una patología grave", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Analiza cómo la carga externa altera el control motor y la necesidad de progresiones seguras.",
+                    explanation: "Graduar la <strong>carga</strong> mantiene el <strong>control</strong> motor y previene <strong>asimetrías</strong> compensatorias."
+                },
+                {
+                    type: 'text',
+                    badge: "Estrategias de flexibilidad",
+                    title: "Métodos para el desarrollo de la movilidad",
+                    instruction: "Sintetiza las diferencias entre movimientos activos, estiramientos dinámicos y fuerza en rangos completos.",
+                    tutor: "Aborda la preparación articular mediante movilidad activa previa al trabajo con sobrecarga.",
+                    explanation: "Emplear ejercicios <strong>activos</strong> y <strong>dinámicos</strong> amplía los <strong>rangos</strong> articulares de forma segura.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["activo", "dinami", "rangos", "emplea", "ejerci", "amplia", "articu", "forma", "segura", "sintet"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: "Errores metodológicos",
+                    title: "Mitos del uso excesivo de inestabilidad",
+                    instruction: "Examina la falacia de utilizar superficies altamente inestables para buscar aumentos de fuerza máxima.",
+                    tutor: "Reflexiona sobre cómo los elementos extremadamente inestables disminuyen la producción de fuerza de producción.",
+                    explanation: "La <strong>inestabilidad</strong> excesiva limita la <strong>fuerza</strong> al provocar una producción de tensión <strong>reducida</strong>.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["inesta", "fuerza", "reduci", "excesi", "limita", "provoc", "produc", "tensio", "examin", "falaci"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: "Sesgos de",
+                    title: "Rigidez en el enfoque Joint-by-Joint",
+                    instruction: "Evalúa los riesgos de considerar el continuo articular como una regla rígida e inmutable.",
+                    tutor: "Analiza que cada articulación requiere grados de ambas capacidades según las demandas de la tarea.",
+                    explanation: "Evitar la <strong>rigidez</strong> conceptual permite usar el modelo como <strong>orientativo</strong> según <strong>necesidades</strong>.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["rigide", "orient", "necesi", "evitar", "concep", "permit", "usar", "modelo", "segun", "evalua"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Riesgos vertebrales",
+                    title: "Fuerzas de cizalla y momentos de flexión",
+                    instruction: "Escoge los tres factores mecánicos que incrementan el riesgo de lesión discal en la columna lumbar.",
+                    items: [
+                        { text: "Flexión lumbar repetida bajo cargas de compresión axial elevadas", correct: true },
+                        { text: "Presencia de fuerzas de cizalla no controladas por co-contracción activa del core", correct: true },
+                        { text: "Pérdida de la alineación neutra al realizar levantamientos pesados desde el suelo", correct: true },
+                        { text: "Mantenimiento de la rigidez de la columna con baja resistencia externa", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca la flexión bajo carga, la cizalla no estabilizada y la pérdida de zona neutra.",
+                    explanation: "Evitar la <strong>flexión</strong> bajo carga, la <strong>cizalla</strong> y mantener la <strong>zona</strong> neutra protege los discos."
+                },
+                {
+                    type: 'text',
+                    badge: "Disfunciones en cadena",
+                    title: "Compensaciones por restricción de tobillo",
+                    instruction: "Cuestiona cómo la falta de dorsiflexión de tobillo altera la biomecánica en la sentadilla profunda.",
+                    tutor: "Observa el colapso hacia adentro de la rodilla o el levantamiento del talón cuando falta movilidad en el tobillo.",
+                    explanation: "La <strong>dorsiflexión</strong> limitada induce el <strong>valgo</strong> de rodilla como <strong>compensación</strong> motriz.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["dorsif", "valgo", "compen", "limita", "induce", "rodill", "motriz", "cuesti", "falta", "tobill"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Saltos de carga",
+                    title: "Falta de progresividad en la bisagra de cadera",
+                    instruction: "Completar la frase<br><br>Prescribir un peso muerto pesado sin dominar el patrón corporal genera fallo en el control del __________, transfiriendo la tensión a la columna ______ e incrementando la __________ estructural.",
+                    blanks: ["movimiento", "lumbar", "sobrecarga"],
+                    tutor: "Recuerda las fases de aprendizaje del patrón de cadera antes de sumar kilogramos.",
+                    explanation: "Perder el control del <strong>movimiento</strong> afecta la zona <strong>lumbar</strong> creando <strong>sobrecarga</strong> nociva."
+                },
+                {
+                    type: 'text',
+                    badge: "Evaluaciones erróneas",
+                    title: "Confundir variante técnica con lesión",
+                    instruction: "Señala los vicios de diagnosticar patologías ante pequeñas variaciones individuales en la ejecución.",
+                    tutor: "Considera que la profundidad o anchura del apoyo varía según la anatomía de la cadera de cada persona.",
+                    explanation: "Una <strong>variante</strong> biomecánica individual no constituye <strong>patología</strong> sino adaptación a la <strong>morfología</strong>.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["varian", "patolo", "morfol", "biomec", "indivi", "consti", "adapta", "senala", "vicios", "diagno"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Desacoples de estabilidad",
+                    title: "Ineficiencia en la transferencia de fuerza",
+                    instruction: "Reconoce los tres indicadores de fuga de energía en la cadena cinética durante ejercicios integrados.",
+                    items: [
+                        { text: "Arqueo excesivo de la zona lumbar al empujar la carga por encima de la cabeza", correct: true },
+                        { text: "Rotación no deseada del tronco en la ejecución de la caminata de valija", correct: true },
+                        { text: "Colapso de la cintura escapular al realizar la tracción en remo renegado", correct: true },
+                        { text: "Mantenimiento de la pelvis alineada durante todo el desplazamiento", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Identifica el hiperarqueo lumbar, la rotación no deseada del tronco y la inestabilidad escapular.",
+                    explanation: "Corregir el <strong>arqueo</strong>, la <strong>rotación</strong> y el colapso escapular elimina la <strong>fuga</strong> de fuerza."
+                },
+                {
+                    type: 'text',
+                    badge: "Falacias de estiramiento",
+                    title: "Estiramiento estático excesivo pre-fuerza",
+                    instruction: "Analiza el impacto negativo de estiramientos estáticos prolongados antes de sesiones de fuerza máxima.",
+                    tutor: "Aborda la reducción temporal de la rigidez miotendinosa y la pérdida de producción de fuerza explosiva.",
+                    explanation: "Realizar estiramientos <strong>estáticos</strong> prolongados reduce la <strong>rigidez</strong> activa afectando el <strong>rendimiento</strong>.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["estati", "rigide", "rendim", "realiz", "estira", "prolon", "reduce", "activa", "afecta", "analiz"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Mitos del core",
+                    title: "Estabilidad vs flexión repetida",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "La función principal de la musculatura del core es resistir el movimiento y transferir fuerzas", color: "green" },
+                        { text: "Realizar cientos de encorvamientos abdominales es el método más eficiente para estabilizar la columna", color: "red" },
+                        { text: "Los ejercicios de anti-extensión y anti-rotación ofrecen mayor transferencia funcional y seguridad", color: "green" },
+                        { text: "Sostener la respiración mediante una maniobra de Valsalva extrema no aumenta la presión intraabdominal", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa las funciones de estabilización del core frente a los mitos de la flexión repetida.",
+                    explanation: "Priorizar la <strong>estabilidad</strong> mediante <strong>anti-extensión</strong> y <strong>anti-rotación</strong> protege la columna."
+                },
+                {
+                    type: 'text',
+                    badge: "Desatención de fatiga",
+                    title: "Deterioro del control motor por agotamiento",
+                    instruction: "Juzga las consecuencias de continuar series con cargas elevadas cuando la velocidad y la técnica caen.",
+                    tutor: "Reflexiona sobre la pérdida de co-contracción protectora cuando los estabilizadores se agotan.",
+                    explanation: "Acumular <strong>fatiga</strong> destruye el <strong>control</strong> motor aumentando el riesgo de <strong>lesión</strong>.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["fatiga", "contro", "lesion", "acumul", "destru", "motor", "aument", "riesgo", "juzga", "consec"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: "Readaptación de empuje",
+                    title: "Ajuste en press militar por dolor",
+                    instruction: "Resuelve la modificación del patrón de empuje vertical ante falta de movilidad torácica y molestia en hombro.",
+                    tutor: "Orienta el uso de empujes en ángulo inclinado como el press Landmine o con mancuernas en agarre neutro.",
+                    explanation: "Aplicar una <strong>modificación</strong> ante restricción <strong>torácica</strong> mediante el press <strong>Landmine</strong> elimina el dolor.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["modifi", "toraci", "landmi", "aplica", "ante", "restri", "median", "press", "elimin", "dolor"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Progresión de cadera",
+                    title: "Enseñanza del peso muerto desde bloque",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Elevar la altura de la barra con bloques reduce la demanda de movilidad en la cadera", color: "green" },
+                        { text: "Obligar al principiante a tocar el suelo aunque redondee la espalda es indispensable para aprender", color: "red" },
+                        { text: "Usar una bastón sobre la espalda ayuda a sentir el mantenimiento de la columna neutra", color: "green" },
+                        { text: "El peso muerto debe iniciarse siempre tirando desde la espalda y no empujando el suelo con pies", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Confirma las adaptaciones de altura y referencias táctiles para enseñar la bisagra.",
+                    explanation: "Elevar la <strong>altura</strong> para mantener la columna <strong>neutra</strong> facilita la <strong>enseñanza</strong> inicial."
+                },
+                {
+                    type: 'text',
+                    badge: "Protección de columna",
+                    title: "Selección de core para alumno con antecedente discal",
+                    instruction: "Precisa la elección de ejercicios de estabilidad del tronco para un cliente que vuelve tras una lumbalgia.",
+                    tutor: "Abarca el uso del Pallof press y la plancha frontal evitando flexiones y rotaciones con carga.",
+                    explanation: "Seleccionar <strong>estabilidad</strong> anti-rotacional como <strong>Pallof</strong> protege la columna <strong>neutra</strong>.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["estabi", "pallof", "neutra", "selecc", "anti", "rotaci", "proteg", "column", "precis", "elecci"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Optimización en sala",
+                    title: "Circuito funcional de 4 estaciones para agenda apretada",
+                    instruction: "Puntualiza las tres estaciones ideales para un entrenamiento completo de 30 minutos sin superposición.",
+                    items: [
+                        { text: "Estación de dominancia de rodilla como la sentadilla con kettlebell en goblet", correct: true },
+                        { text: "Estación de tracción como el remo con banda elástica o mancuerna", correct: true },
+                        { text: "Estación de transporte de carga como la caminata de granjero bilateral", correct: true },
+                        { text: "Estación de aislamiento de bíceps en banco Scott sin demanda global", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa la sentadilla goblet, el remo y el transporte de carga.",
+                    explanation: "Combinar la <strong>sentadilla</strong> con <strong>remo</strong> y <strong>transporte</strong> maximiza la eficiencia."
+                },
+                {
+                    type: 'text',
+                    badge: "Manejo de asimetrías",
+                    title: "Trabajo unilateral en caminata de valija",
+                    instruction: "Dictamina el procedimiento de corrección cuando la persona se inclina excesivamente hacia el lado opuesto al peso.",
+                    tutor: "Contempla la reducción de los kilogramos o la indicación de crecer hacia arriba buscando alineación.",
+                    explanation: "Corregir el transporte <strong>unilateral</strong> frena la <strong>inclinación</strong> mediante el <strong>ajuste</strong> de la carga.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["unilat", "inclin", "ajuste", "correg", "transp", "frena", "median", "carga", "dictam", "proced"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Control en suspensión",
+                    title: "Progresión en remo con peso corporal",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Modificar el ángulo del cuerpo respecto al suelo regula la dificultad en las correas de suspensión", color: "green" },
+                        { text: "Posicionar los pies más adelante disminuye la carga que deben traccionar los brazos", color: "red" },
+                        { text: "Mantener la alineación tobillo-cadera-hombro es indispensable durante toda la tracción", color: "green" },
+                        { text: "Permitir que la cadera se caiga al final del movimiento aumenta la activación del dorsal", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa las progresiones por ángulo corporal y la alineación del tronco en tracciones.",
+                    explanation: "Ajustar el <strong>ángulo</strong> del cuerpo preserva la <strong>alineación</strong> y la <strong>calidad</strong> de tracción."
+                },
+                {
+                    type: 'text',
+                    badge: "Preparación del hombro",
+                    title: "Secuencia de movilidad previo al snatch con kettlebell",
+                    instruction: "Prioriza las tareas de preparación necesarias antes de ejecutar arrancadas o fijaciones sobre la cabeza.",
+                    tutor: "Evalúa la extensión y rotación torácica combinada con estabilidad escapular antes del trabajo potente.",
+                    explanation: "Mejorar la <strong>movilidad</strong> de la zona <strong>torácica</strong> es la <strong>preparación</strong> clave antes del snatch.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["movili", "toraci", "prepar", "mejora", "zona", "clave", "antes", "snatch", "priori", "tareas"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Control de sobrecarga",
+                    title: "Indicadores de corte en una serie de Push press",
+                    instruction: "Determina los tres signos técnicos que obligan a dar por finalizada la serie antes de llegar al fallo.",
+                    items: [
+                        { text: "Pérdida del ritmo de extensión potente de piernas y desacople con los brazos", correct: true },
+                        { text: "Hiperextensión lumbar acusada en la fase de bloqueo del peso sobre la cabeza", correct: true },
+                        { text: "Descenso lento en la recepción sin amortiguación de rodillas y cadera", correct: true },
+                        { text: "Mantenimiento de la trayectoria vertical limpia del implemento", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca el desacople de empuje, el hiperarqueo lumbar y la mala amortiguación.",
+                    explanation: "Cortar ante el <strong>desacople</strong>, el <strong>hiperarqueo</strong> o la mala <strong>recepción</strong> previene lesiones."
+                },
+                {
+                    type: 'text',
+                    badge: "Adaptación de la zancada",
+                    title: "Modificación de la estocada por dolor de rodilla",
+                    instruction: "Establece los ajustes biomecánicos cuando la zancada hacia adelante genera molestia en el tendón patelar.",
+                    tutor: "Explica el cambio hacia la zancada inversa hacia atrás para mantener la tibia más vertical y reducir la cizalla.",
+                    explanation: "Sustituir por <strong>zancada</strong> hacia atrás mantiene la tibia <strong>vertical</strong> reduciendo la molestia <strong>inversa</strong>.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["zancad", "invers", "vertic", "sustit", "atras", "mantie", "tibia", "reduci", "molest", "establ"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Evaluación dinámica",
+                    title: "Test de levantada turca en iniciados",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "La levantada turca evalúa movilidad, estabilidad y control postural en múltiples planos", color: "green" },
+                        { text: "Debe enseñarse desde el primer día con cargas pesadas para medir la fuerza máxima del hombro", color: "red" },
+                        { text: "Fraccionar el movimiento en posiciones intermedias facilita su aprendizaje técnico", color: "green" },
+                        { text: "Si la persona pierde de vista la pesa durante el ascenso no afecta la estabilidad del brazo", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Considera las etapas de aprendizaje de la levantada turca y la mirada fija en el implemento.",
+                    explanation: "Fraccionar la <strong>levantada</strong> turca sin carga asegura el <strong>control</strong> y la <strong>estabilidad</strong>."
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: "Registro inicial",
+                    title: "Confección de la planilla de observación motriz",
+                    instruction: "Coordina los tres pasos prácticos para registrar el desempeño del usuario en los patrones básicos.",
+                    items: [
+                        { text: "Anotar el nivel de control motor y fluidez observado en cada patrón sin carga", correct: true },
+                        { text: "Asentamiento de las restricciones de movilidad o molestias manifestadas durante las pruebas", correct: true },
+                        { text: "Selección de los ejercicios y progresiones iniciales acordes al perfil registrado", correct: true },
+                        { text: "Asignación de un porcentaje de 1RM teórico a todos los patrones observados", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Selecciona la observación del control sin carga, las restricciones identificadas y el plan inicial.",
+                    explanation: "Registrar el <strong>control</strong>, anotar <strong>restricciones</strong> y definir <strong>progresiones</strong> ordena el legajo."
+                },
+                {
+                    type: 'text',
+                    badge: "Enseñanza técnica",
+                    title: "Protocolo de instrucción de la bisagra de cadera",
+                    instruction: "Instruye la secuencia verbal y táctil para enseñar la disociación lumbopélvica en el peso muerto.",
+                    tutor: "Detalla el uso del bastón en la columna para mantener tres puntos de contacto durante el descenso.",
+                    explanation: "Dar la <strong>instrucción</strong> del bastón facilita la <strong>disociación</strong> manteniendo la <strong>alineación</strong> neutra.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["instru", "disoci", "alinea", "baston", "facili", "manten", "neutra", "secuen", "verbal", "tactil"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Diseño de circuitos",
+                    title: "Estructuración por estaciones y descansos",
+                    instruction: "Completar la frase<br><br>Al armar un circuito funcional se define el tiempo de trabajo por ________, la pausa entre __________ y el número de _______ totales para controlar el volumen.",
+                    blanks: ["estación", "ejercicios", "vueltas"],
+                    tutor: "Recuerda las variables temporales y de volumen en la organización de circuitos.",
+                    explanation: "Fijar el tiempo por <strong>estación</strong>, la pausa entre <strong>ejercicios</strong> y las <strong>vueltas</strong> estructura el plan."
+                },
+                {
+                    type: 'traffic',
+                    badge: "Biomecánica del core",
+                    title: "Ejecución técnica del Pallof press con banda",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "En el Pallof press la banda intenta rotar el tronco y el usuario debe resistir el movimiento", color: "green" },
+                        { text: "Para aumentar la resistencia se debe elevar los hombros hacia las orejas durante el empuje", color: "red" },
+                        { text: "Extender completamente los brazos al frente incrementa el brazo de palanca y la demanda", color: "green" },
+                        { text: "Se deben realizar giros veloces del tronco hacia el punto de anclaje de la banda", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Analiza el anclaje lateral, la posición de las manos y el brazo de palanca en la anti-rotación.",
+                    explanation: "Sostener la posición sin <strong>rotar</strong> resiste el <strong>brazo</strong> de palanca con la <strong>banda</strong>."
+                },
+                {
+                    type: 'text',
+                    badge: "Ejecución de tirón",
+                    title: "Técnica del remo con mancuerna en banco",
+                    instruction: "Prescribe la forma de traccionar el peso hacia la cadera manteniendo la columna y pelvis estables.",
+                    tutor: "Abarca la iniciación del movimiento con la retracción escapular sin girar el torso al subir.",
+                    explanation: "Ejecutar la <strong>tracción</strong> retraendo la <strong>escápula</strong> preserva la <strong>columna</strong> inmóvil.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["tracci", "escapu", "column", "ejecut", "retrae", "preser", "inmovi", "prescr", "forma", "peso"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Control de transporte",
+                    title: "Reglas de ejecución en la caminata de granjero",
+                    instruction: "Compila los tres requisitos técnicos indispensables durante el transporte bilateral de carga.",
+                    items: [
+                        { text: "Mantenimiento de la postura erguida con hombros abajo y lejos de las orejas", correct: true },
+                        { text: "Pasos cortos", correct: true },
+                        { text: "firmes y controlados sin balanceo lateral de las pesas", correct: true },
+                        { text: "Activación constante del core para estabilizar la columna durante la marcha", correct: true },
+                        { text: "Inclinación del tronco hacia adelante para acelerar el desplazamiento", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca la postura erguida, los pasos controlados y la activación constante del tronco.",
+                    explanation: "Mantener la <strong>postura</strong>, dar <strong>pasos</strong> firmes y activar el <strong>core</strong> garantiza la caminata."
+                },
+                {
+                    type: 'text',
+                    badge: "Progresión de estabilidad",
+                    title: "Transición hacia el transporte overhead",
+                    instruction: "Guía la progresión segura desde el transporte en posición de rack hasta el transporte por encima de la cabeza.",
+                    tutor: "Ordena verificar el bloqueo del codo y la estabilidad de la escápula antes de marchar con la carga arriba.",
+                    explanation: "La <strong>progresión</strong> desde la posición de <strong>rack</strong> requiere control para fijar la posición <strong>overhead</strong>.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["progre", "rack", "overhe", "posici", "requie", "contro", "fijar", "guia", "segura", "transp"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Control de la sentadilla",
+                    title: "Corrección del valgo dinámico de rodilla",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Colocar una banda elástica sobre las rodillas estimula el glúteo medio para evitar el colapso", color: "green" },
+                        { text: "Permitir que las rodillas se junten al subir de la sentadilla no genera estrés en ligamentos", color: "red" },
+                        { text: "La alineación entre la punta del pie, la rodilla y la cadera debe mantenerse en todo el rango", color: "green" },
+                        { text: "Si los talones se despegan se debe aumentar inmediatamente el peso de la barra", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Considera el uso de bandas reactivas para corregir la alineación de la rodilla en el descenso.",
+                    explanation: "Corregir el <strong>colapso</strong> alineando la <strong>rodilla</strong> con la <strong>punta</strong> del pie asegura el descenso."
+                },
+                {
+                    type: 'text',
+                    badge: "Gestión de descansos",
+                    title: "Dosificación del tiempo de recuperación en circuito",
+                    instruction: "Desglosa los criterios para ajustar las pausas en tiempo real si el alumno muestra pérdida de coordinación.",
+                    tutor: "Enseña a ampliar la pausa entre estaciones cuando el pulso o la fatiga degradan la calidad del movimiento.",
+                    explanation: "Ampliar las <strong>pausas</strong> ante fallas de <strong>coordinación</strong> es el <strong>ajuste</strong> metodológico correcto.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["pausas", "coordi", "ajuste", "amplia", "ante", "fallas", "metodo", "correc", "desglo", "criter"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Cierre de legajo",
+                    title: "Finalización y actualización de la ficha técnica",
+                    instruction: "Reúne las tres acciones finales al concluir un mesociclo de entrenamiento funcional.",
+                    items: [
+                        { text: "Anotar los incrementos de carga y mejoras de movilidad logrados en cada patrón", correct: true },
+                        { text: "Registrar las nuevas variantes de ejercicios dominadas por el alumno durante el mes", correct: true },
+                        { text: "Establecer los objetivos de estabilidad y fuerza para la siguiente planificación", correct: true },
+                        { text: "Eliminar las fichas técnicas anteriores sin guardar histórico de progreso", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Selecciona el registro de cargas/movilidad, las nuevas variantes aprendidas y las metas del nuevo ciclo.",
+                    explanation: "Volcar <strong>cargas</strong>, registrar <strong>variantes</strong> y fijar <strong>objetivos</strong> renueva el expediente."
+                }
+            ]
+        };
+
+let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
